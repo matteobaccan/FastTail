@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.2] - 2026-12-02
+
+### Changed
+
+- **Dependencies.** The 7z and xz readers move to `sevenz-rust2` 0.27 and `lzma-rust2` 0.26;
+  `zip` 9.9.0, `sysinfo` 0.40.5, `sha2` 0.11.3 (plugin approval hashes), `toml` 1.2.3,
+  `ksni` 0.3.8 (Linux tray icon).
+
 ## [0.34.1] - 2026-11-25
 
 ### Changed
@@ -2573,6 +2581,7 @@ filters, highlight rules with sound alerts, search, HEX and Markdown views,
 encoding detection, localized UI and a CI pipeline that publishes Windows,
 Linux and macOS builds on every `v*` tag.
 
+[0.34.2]: https://github.com/matteobaccan/FastTail/compare/v0.34.1...v0.34.2
 [0.34.1]: https://github.com/matteobaccan/FastTail/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/matteobaccan/FastTail/compare/v0.33.1...v0.34.0
 [0.33.1]: https://github.com/matteobaccan/FastTail/compare/v0.33.0...v0.33.1
