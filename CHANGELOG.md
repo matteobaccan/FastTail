@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.3] - 2026-12-09
+
+### Changed
+
+- **Dependencies.** `serde` 1.0.230, `serde_json` 1.0.157, `memchr` 2.8.4.
+
 ## [0.34.2] - 2026-12-02
 
 ### Changed
@@ -2581,6 +2587,7 @@ filters, highlight rules with sound alerts, search, HEX and Markdown views,
 encoding detection, localized UI and a CI pipeline that publishes Windows,
 Linux and macOS builds on every `v*` tag.
 
+[0.34.3]: https://github.com/matteobaccan/FastTail/compare/v0.34.2...v0.34.3
 [0.34.2]: https://github.com/matteobaccan/FastTail/compare/v0.34.1...v0.34.2
 [0.34.1]: https://github.com/matteobaccan/FastTail/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/matteobaccan/FastTail/compare/v0.33.1...v0.34.0
