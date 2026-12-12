@@ -368,7 +368,7 @@ fn ctrl_shift_f_does_not_trigger_the_stream_ctrl_f() {
     let mut h = Harness::new(&logs()[..1]);
     h.engines[0].search_query = "req-7f3a".into();
     h.frame(Vec::new(), true);
-    let search_id = egui::Id::new("log_search_input").with(&h.engines[0].path);
+    let search_id = egui::Id::unique("log_search_input").with(&h.engines[0].path);
 
     assert!(
         h.frame(vec![ctrl_shift_f()], true),

@@ -326,7 +326,7 @@ pub fn build_command(tool: &ExternalTool, ctx: &ToolContext) -> Command {
 
 /// Canonical key names, spelled as egui names its keys so the GUI maps them directly and a
 /// terminal maps them to its own key codes. Index = `KeyName` value.
-const KEY_NAMES: [&str; 105] = [
+const KEY_NAMES: [&str; 113] = [
     "Down",
     "Left",
     "Right",
@@ -432,17 +432,27 @@ const KEY_NAMES: [&str; 105] = [
     "F33",
     "F34",
     "F35",
+    // System keys egui 0.38 names on its own (appended: the index is the `KeyName` value).
+    "Pause",
+    "Menu",
+    "Fn",
+    "Eject",
+    "Help",
+    "Power",
+    "Sleep",
+    "Clear",
 ];
 
 /// Other spellings accepted for a key, after the case normalisation of `Shortcut::parse`.
-const KEY_ALIASES: [(&str, &str); 47] = [
+const KEY_ALIASES: [(&str, &str); 48] = [
     ("⏷", "Down"),
     ("⏴", "Left"),
     ("⏵", "Right"),
     ("⏶", "Up"),
     ("Esc", "Escape"),
     ("Return", "Enter"),
-    ("Help", "Insert"),
+    ("Apps", "Menu"),
+    ("Globe", "Fn"),
     ("−", "Minus"),
     ("Equal", "Equals"),
     ("Backquote", "Backtick"),

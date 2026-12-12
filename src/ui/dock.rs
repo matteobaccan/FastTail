@@ -201,7 +201,7 @@ const MIN_ROWS_HEIGHT: f32 = 80.0;
 
 /// Keyboard target of a stream's search results pane (see `hit_list`).
 pub fn search_pane_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("search_pane").with(&engine.path)
+    egui::Id::unique("search_pane").with(&engine.path)
 }
 
 /// "first 1,000,000 listed": the note of a search that matched more lines than it keeps.
@@ -253,7 +253,7 @@ impl<'a> TabViewer for FastTailTabViewer<'a> {
     type Tab = FastTailTab;
 
     fn id(&mut self, tab: &mut Self::Tab) -> egui::Id {
-        egui::Id::new(&*tab)
+        egui::Id::unique(&*tab)
     }
 
     fn title(&mut self, tab: &mut Self::Tab) -> WidgetText {
@@ -901,7 +901,7 @@ fn paint_piece_start(
         egui::Tooltip::always_open(
             ui.ctx().clone(),
             ui.layer_id(),
-            egui::Id::new("piece_start").with(line),
+            egui::Id::unique("piece_start").with(line),
             egui::PopupAnchor::Pointer,
         )
         .show(|ui| {
@@ -1117,7 +1117,7 @@ fn render_fields_selector(
         P::Regex(p) => p.clone(),
         _ => String::new(),
     };
-    let edit_id = egui::Id::new("fields_regex_edit").with(&engine.path);
+    let edit_id = egui::Id::unique("fields_regex_edit").with(&engine.path);
     let mut pattern: String = ui
         .ctx()
         .data(|d| d.get_temp::<(String, String)>(edit_id))
@@ -1303,7 +1303,7 @@ fn render_collapse_selector(ui: &mut Ui, engine: &mut TailEngine, lang: Language
 /// A drag applies once, when it ends: each step would otherwise rebuild the ranges (a
 /// worker per step on a huge filter), so the value being dragged is kept in egui memory.
 fn render_context_lines_control(ui: &mut Ui, engine: &mut TailEngine, lang: Language) {
-    let drag_id = egui::Id::new("context_lines_drag").with(&engine.path);
+    let drag_id = egui::Id::unique("context_lines_drag").with(&engine.path);
     let mut n = ui
         .data(|d| d.get_temp::<u8>(drag_id))
         .unwrap_or_else(|| engine.context_lines());
@@ -2161,7 +2161,7 @@ fn render_log_stream(
         };
         let (label, colour, tip) = mode_entry(current_mode);
         let mut chosen: Option<ViewMode> = None;
-        egui::ComboBox::from_id_salt(egui::Id::new("view_mode").with(&engine.path))
+        egui::ComboBox::from_id_salt(egui::Id::unique("view_mode").with(&engine.path))
             .selected_text(RichText::new(label).monospace().strong().color(colour))
             .width(84.0)
             .show_ui(ui, |ui| {
@@ -2631,7 +2631,7 @@ fn render_log_stream(
 
         ui.separator();
         ui.label(RichText::new("🔍").monospace());
-        let search_id = egui::Id::new("log_search_input").with(&engine.path);
+        let search_id = egui::Id::unique("log_search_input").with(&engine.path);
         let has_query = !search_query.trim().is_empty();
         let match_count = engine.active_match_count();
 
@@ -3061,7 +3061,7 @@ fn render_log_stream(
         // Go to line (Ctrl+G): inline box, Enter jumps, Esc closes. Not with Shift, which
         // egui would match too: CTRL + SHIFT + G opens the Patterns tab.
         let ctrl_g = egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::G);
-        let goto_id = egui::Id::new("goto_line_input").with(&engine.path);
+        let goto_id = egui::Id::unique("goto_line_input").with(&engine.path);
         if act(ActionId::GoToLine)
             || (is_focused && ui.input_mut(|i| !i.modifiers.shift && i.consume_shortcut(&ctrl_g)))
         {
@@ -3246,7 +3246,7 @@ fn render_log_stream(
                     .hint_text(t(lang, "bookmark_note_hint"))
                     .char_limit(crate::tail_engine::MAX_NOTE_CHARS)
                     .desired_width(260.0)
-                    .id(egui::Id::new("bookmark_note_input").with(&engine.path)),
+                    .id(egui::Id::unique("bookmark_note_input").with(&engine.path)),
             );
             if editor.focus {
                 // Opened from the context menu last frame, before the field existed.
@@ -3883,8 +3883,8 @@ fn render_log_stream(
         let mut new_window: Option<Option<usize>> = None;
         let window = engine.level_window();
         let overridden = engine.level_override().is_some();
-        let draft_id = egui::Id::new("level_bytes").with(&engine.path);
-        egui::ComboBox::from_id_salt(egui::Id::new("min_level").with(&engine.path))
+        let draft_id = egui::Id::unique("level_bytes").with(&engine.path);
+        egui::ComboBox::from_id_salt(egui::Id::unique("min_level").with(&engine.path))
             .selected_text(level_text)
             .width(110.0)
             // The window field takes clicks: a level closes the menu, as before.
@@ -4281,7 +4281,7 @@ fn render_time_display_menu(
     } else {
         theme.accent_color()
     };
-    let draft_id = egui::Id::new("time_display_offset").with(&engine.path);
+    let draft_id = egui::Id::unique("time_display_offset").with(&engine.path);
     ui.menu_button(
         RichText::new(format!("🌐 {}", time_display_label(lang, display)))
             .monospace()
@@ -4534,7 +4534,7 @@ fn overview_marks(
     if height == 0 {
         return None;
     }
-    let id = egui::Id::new("overview_cache").with(&engine.path);
+    let id = egui::Id::unique("overview_cache").with(&engine.path);
     let mut cache: StripCache = ui.data(|d| d.get_temp(id)).unwrap_or_default();
     if let Some(wait) = cache.refresh(engine, height) {
         ui.ctx().request_repaint_after(wait);
@@ -4564,10 +4564,12 @@ fn render_search_pane(
         .search_pane_height
         .clamp(MIN_SEARCH_PANE_HEIGHT, max_height);
     // The height is one preference for every stream: hand it to the panel each frame, and
-    // take the panel's back while the user drags its edge.
+    // take the panel's back while the user drags its edge. egui keys a panel's state (and
+    // its resize handle) by the parent's scope id salted with the panel's id.
+    let state_id = ui.scope_id().with(panel_id);
     ui.ctx().data_mut(|d| {
         d.insert_persisted(
-            panel_id,
+            state_id,
             egui::containers::panel::PanelState {
                 outer_rect: egui::Rect::from_min_size(
                     egui::Pos2::ZERO,
@@ -4653,7 +4655,7 @@ fn render_search_pane(
             .show(ui, engine, theme, lang);
             committed = output.committed;
         });
-    let resize = ui.ctx().read_response(panel_id.with("__resize"));
+    let resize = ui.ctx().read_response(state_id.with("__resize"));
     if resize.is_some_and(|r| r.dragged() || r.drag_stopped()) {
         search_view.search_pane_height = panel.response.rect.height();
     }
@@ -5035,7 +5037,7 @@ fn render_extended_rows(
                 );
                 let click = ui.interact(
                     click_rect,
-                    ui.id().with(("row_select", actual_line_idx)),
+                    ui.scope_id().with(("row_select", actual_line_idx)),
                     egui::Sense::click_and_drag(),
                 );
                 if click.clicked() {
@@ -5153,7 +5155,7 @@ fn render_extended_rows(
                     let badge = ui
                         .interact(
                             rect,
-                            ui.id().with(("collapse_badge", actual_line_idx)),
+                            ui.scope_id().with(("collapse_badge", actual_line_idx)),
                             egui::Sense::click(),
                         )
                         .on_hover_text(collapse_badge_tip(engine, c, lang));
@@ -5249,11 +5251,11 @@ fn render_extended_rows(
             ui.ctx().request_repaint();
         }
     }
-    if engine.current_scroll_x != scroll_output.state.offset.x && columns.is_some() {
+    if engine.current_scroll_x != scroll_output.state.clamped_offset().x && columns.is_some() {
         ui.ctx().request_repaint();
     }
-    engine.current_scroll_x = scroll_output.state.offset.x;
-    engine.current_scroll_y = scroll_output.state.offset.y;
+    engine.current_scroll_x = scroll_output.state.clamped_offset().x;
+    engine.current_scroll_y = scroll_output.state.clamped_offset().y;
     (row_click, toggle_json, tool_run)
 }
 
@@ -5341,7 +5343,7 @@ struct CellStyle<'a> {
 }
 
 fn field_header_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("fields_header").with(&engine.path)
+    egui::Id::unique("fields_header").with(&engine.path)
 }
 
 /// The cells of one row: each shown field clipped to its column, then the message.
@@ -6189,7 +6191,7 @@ fn text_range_rect(galley: &egui::Galley, pos: egui::Pos2, start: usize, end: us
 
 /// Where the token under the pointer is kept while a row's context menu is open.
 fn menu_token_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("row_menu_token").with(&engine.path)
+    egui::Id::unique("row_menu_token").with(&engine.path)
 }
 
 /// Byte offset of character `idx` of `text` (its length past the end).
@@ -6617,7 +6619,7 @@ fn render_scope_chip(ui: &mut Ui, engine: &mut TailEngine, theme: &CyberTheme, l
     } else {
         theme.accent_color()
     };
-    let edit_id = egui::Id::new("search_scope_edit").with(&engine.path);
+    let edit_id = egui::Id::unique("search_scope_edit").with(&engine.path);
     let mut edit: ScopeEdit = ui.ctx().data(|d| d.get_temp(edit_id)).unwrap_or_default();
     let mut picked: Option<SearchScope> = None;
     let chip = RichText::new(scope_chip_text(engine.search_scope(), lang))
@@ -7165,7 +7167,7 @@ fn context_separator(
     let band = egui::Rect::from_x_y_ranges(x, egui::Rangef::new(y - 2.0, y + 2.0));
     ui.interact(
         band,
-        ui.id().with(("context_gap", line)),
+        ui.scope_id().with(("context_gap", line)),
         egui::Sense::hover(),
     )
     .on_hover_text(t(lang, "context_lines_hidden").replace("{n}", &group_thousands(hidden)));
@@ -7811,7 +7813,7 @@ fn render_wrapped_rows(
             // Row selection: click, Shift+click (range), Ctrl+click (toggle)
             let click = ui.interact(
                 row_rect,
-                ui.id().with(("row_select", line)),
+                ui.scope_id().with(("row_select", line)),
                 egui::Sense::click_and_drag(),
             );
             if click.clicked() {
@@ -7909,7 +7911,7 @@ fn render_wrapped_rows(
                 let badge = ui
                     .interact(
                         badge_rect,
-                        ui.id().with(("collapse_badge", line)),
+                        ui.scope_id().with(("collapse_badge", line)),
                         egui::Sense::click(),
                     )
                     .on_hover_text(collapse_badge_tip(eng, c, lang));
@@ -7930,7 +7932,7 @@ fn render_wrapped_rows(
                 let btn = ui
                     .interact(
                         btn_rect,
-                        ui.id().with(("wrap_json", line)),
+                        ui.scope_id().with(("wrap_json", line)),
                         egui::Sense::click(),
                     )
                     .on_hover_text(tooltip);
@@ -7958,7 +7960,7 @@ fn render_wrapped_rows(
     // User scrolling this frame: the scroll area started from `handed` (clamped to its
     // range like egui does) and ended on `state.offset`. Applied to the anchor next frame.
     let max_offset = (output.content_size.y - output.inner_rect.height()).max(0.0);
-    let ended = output.state.offset.y;
+    let ended = output.state.clamped_offset().y;
     engine.wrap_scroll_delta = handed
         .map(|h| ended - h.clamp(0.0, max_offset))
         .unwrap_or(0.0);
@@ -8234,10 +8236,10 @@ fn render_hex_stream(
     if max_row_natural_width > engine.max_detected_width {
         engine.max_detected_width = max_row_natural_width;
     }
-    engine.current_scroll_x = scroll_output.state.offset.x;
-    engine.current_scroll_y = scroll_output.state.offset.y;
-    engine.hex_top_offset =
-        (scroll_output.state.offset.y / row_height.max(1.0)) as u64 * bytes_per_row as u64;
+    engine.current_scroll_x = scroll_output.state.clamped_offset().x;
+    engine.current_scroll_y = scroll_output.state.clamped_offset().y;
+    engine.hex_top_offset = (scroll_output.state.clamped_offset().y / row_height.max(1.0)) as u64
+        * bytes_per_row as u64;
 }
 
 /// The ASM view: rows decoded from `engine.asm.top`, as many as the area holds, drawn
@@ -8272,7 +8274,7 @@ fn render_asm_stream(
         ui.allocate_exact_size(ui.available_size(), egui::Sense::click_and_drag());
     let bar = egui::Rect::from_min_max(egui::pos2(rect.right() - 10.0, rect.top()), rect.max);
     let rows_fit = ((rect.height() / row_height).floor() as usize).max(1);
-    let memory_id = egui::Id::new("asm_view").with(&engine.path);
+    let memory_id = egui::Id::unique("asm_view").with(&engine.path);
 
     // Movement: a search hit or go to first, then the keys, the wheel and the bar.
     if let Some(target) = engine.scroll_to_byte.take() {
@@ -8998,7 +9000,7 @@ struct PresetSaveDraft {
 }
 
 fn preset_save_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("preset_save").with(&engine.path)
+    egui::Id::unique("preset_save").with(&engine.path)
 }
 
 /// The save dialog opened from the presets menu: a name, whether the time range goes
@@ -9114,7 +9116,7 @@ fn render_preset_manager(
         );
         return;
     }
-    let edit_id = egui::Id::new("preset_manager_edit");
+    let edit_id = egui::Id::unique("preset_manager_edit");
     let mut edit = ui.data(|d| d.get_temp::<PresetEdit>(edit_id));
     let mut move_up = None;
     let mut move_down = None;
@@ -9505,7 +9507,7 @@ pub fn render_filters_content(
                 .monospace()
                 .strong(),
         )
-        .id_salt(egui::Id::new("filters_stream").with(&engine.path))
+        .id_salt(egui::Id::unique("filters_stream").with(&engine.path))
         .default_open(engines_default_open(engine))
         .open(is_focus.then_some(true));
         let resp = header.show(ui, |ui| {
@@ -9856,8 +9858,8 @@ fn render_rule_set_controls(
     theme: &CyberTheme,
     lang: Language,
 ) -> bool {
-    let import_id = egui::Id::new("rule_set_import");
-    let notice_id = egui::Id::new("rule_set_notice");
+    let import_id = egui::Id::unique("rule_set_import");
+    let notice_id = egui::Id::unique("rule_set_notice");
     // Moved out of temp memory and put back at the end: no copy of the rules per frame.
     let mut import: Option<RuleImport> = ui.data_mut(|d| d.remove_temp(import_id));
     let mut notice: Option<RuleSetNotice> = ui.data_mut(|d| d.remove_temp(notice_id));
@@ -10069,7 +10071,7 @@ fn render_lock_settings(
     );
     ui.checkbox(lock_enabled, t(lang, "lock_enable"));
 
-    let draft_id = ui.id().with("lock_pin_draft");
+    let draft_id = ui.scope_id().with("lock_pin_draft");
     let mut draft: String = ui.data_mut(|d| d.get_temp(draft_id).unwrap_or_default());
     ui.horizontal(|ui| {
         ui.label(RichText::new(format!("{}:", t(lang, "lock_pin"))).monospace());
@@ -10604,8 +10606,8 @@ fn render_markdown_stream(
             .show(ui, cache, text);
     });
 
-    engine.current_scroll_y = scroll_output.state.offset.y;
-    engine.current_scroll_x = scroll_output.state.offset.x;
+    engine.current_scroll_y = scroll_output.state.clamped_offset().y;
+    engine.current_scroll_x = scroll_output.state.clamped_offset().x;
 }
 
 #[cfg(test)]

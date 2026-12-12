@@ -255,11 +255,11 @@ pub fn plot_color(i: usize) -> egui::Color32 {
 
 /// Where the strip's menu leaves a span to explain, for the caller to take.
 pub fn explain_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("timeline_explain").with(&engine.path)
+    egui::Id::unique("timeline_explain").with(&engine.path)
 }
 
 pub fn strip_id(engine: &TailEngine) -> egui::Id {
-    egui::Id::new("timeline_strip").with(&engine.path)
+    egui::Id::unique("timeline_strip").with(&engine.path)
 }
 
 /// Draws the strip across the available width and returns the `(from, to)` texts of a
@@ -274,7 +274,7 @@ pub fn show(
     let width = ui.available_width().max(1.0);
     let (rect, _) = ui.allocate_exact_size(egui::vec2(width, STRIP_HEIGHT), egui::Sense::hover());
     let response = ui.interact(rect, strip_id(engine), egui::Sense::click_and_drag());
-    let id = egui::Id::new("timeline_cache").with(&engine.path);
+    let id = egui::Id::unique("timeline_cache").with(&engine.path);
     let mut cache: TimelineCache = ui.data(|d| d.get_temp(id)).unwrap_or_default();
     let hold = response.is_pointer_button_down_on() || response.dragged();
     let width_px = rect.width().round().max(1.0) as usize;

@@ -347,7 +347,7 @@ pub fn paint(
     lang: Language,
 ) -> Option<usize> {
     let rows = engine.visible_line_count();
-    let id = egui::Id::new("overview_strip").with(&engine.path);
+    let id = egui::Id::unique("overview_strip").with(&engine.path);
     let response = ui.interact(rect, id, egui::Sense::click_and_drag());
     let painter = ui.painter_at(rect);
     painter.rect_filled(rect, 0.0, theme.panel_bg().gamma_multiply(0.85));

@@ -32,7 +32,7 @@ impl McpView {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_mcp"))
+        .id(egui::Id::unique("fasttail_mcp"))
         .open(&mut open)
         .resizable(true)
         .default_width(520.0)

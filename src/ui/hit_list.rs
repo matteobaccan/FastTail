@@ -359,7 +359,7 @@ impl<'a> HitList<'a> {
                 }
             }
         });
-        state.offset = output.state.offset.y;
+        state.offset = output.state.clamped_offset().y;
         state.view_height = output.inner_rect.height();
 
         if let Some(hit) = clicked {
@@ -737,7 +737,7 @@ impl<'a> GroupedHitList<'a> {
                 }
             }
         });
-        state.offset = output.state.offset.y;
+        state.offset = output.state.clamped_offset().y;
         state.view_height = output.inner_rect.height();
 
         if let Some(row) = clicked {

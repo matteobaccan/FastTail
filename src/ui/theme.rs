@@ -88,10 +88,15 @@ impl CyberTheme {
             egui::Theme::Dark
         });
 
-        let style = Style {
+        let mut style = Style {
             visuals: visuals.clone(),
             ..Default::default()
         };
+        // egui 0.38 widened its default spacing; keep the compact layout FastTail was
+        // designed with (the egui 0.36 values), so bars fit on one row as before.
+        style.spacing.item_spacing = egui::vec2(8.0, 3.0);
+        style.spacing.button_padding = egui::vec2(4.0, 1.0);
+        style.spacing.interact_size = egui::vec2(40.0, 18.0);
         ctx.set_style_of(egui::Theme::Dark, style.clone());
         ctx.set_style_of(egui::Theme::Light, style);
     }

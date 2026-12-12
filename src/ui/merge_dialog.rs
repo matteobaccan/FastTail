@@ -93,7 +93,7 @@ impl MergePrompt {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_merge_prompt"))
+        .id(egui::Id::unique("fasttail_merge_prompt"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)

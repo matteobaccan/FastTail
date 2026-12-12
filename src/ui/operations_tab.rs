@@ -109,7 +109,7 @@ pub fn render(ui: &mut Ui, engine: Option<&mut TailEngine>, theme: &CyberTheme, 
         ui.label(RichText::new(t(lang, "stats_stream_closed")).color(theme.text_dim()));
         return;
     };
-    let id = ui.id().with(("fasttail_ops", engine.path.clone()));
+    let id = ui.scope_id().with(("fasttail_ops", engine.path.clone()));
     let mut view: View = ui.data(|d| d.get_temp(id)).unwrap_or_else(|| View {
         sort: OpSort::Start,
         needle: String::new(),

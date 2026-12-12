@@ -318,7 +318,7 @@ impl CommandPalette {
     }
 
     fn input_id() -> egui::Id {
-        egui::Id::new("command_palette_input")
+        egui::Id::unique("command_palette_input")
     }
 
     /// Draws the palette when it is open and returns what was picked this frame. It takes
@@ -366,12 +366,12 @@ impl CommandPalette {
         // An invisible backdrop over the whole window, just under the palette: a click
         // outside the palette lands on it (egui hit-tests the topmost layer) instead of
         // reaching the widget beneath, so it only closes the palette.
-        let backdrop = egui::Area::new(egui::Id::new("command_palette_backdrop"))
+        let backdrop = egui::Area::new(egui::Id::unique("command_palette_backdrop"))
             .order(egui::Order::Foreground)
             .fixed_pos(screen.min)
             .show(ctx, |ui| ui.allocate_rect(screen, egui::Sense::click()));
 
-        let area = egui::Area::new(egui::Id::new("command_palette"))
+        let area = egui::Area::new(egui::Id::unique("command_palette"))
             .order(egui::Order::Foreground)
             .fixed_pos(pos)
             .show(ctx, |ui| {
@@ -886,7 +886,7 @@ mod tests {
             });
             out.textures_delta.clear();
         }
-        ctx.memory(|m| m.area_rect(egui::Id::new("command_palette")))
+        ctx.memory(|m| m.area_rect(egui::Id::unique("command_palette")))
             .expect("the palette is drawn")
             .height()
     }

@@ -140,7 +140,7 @@ pub fn interact(
     let Ok(tree) = tree else {
         return None;
     };
-    let id = ui.id().with(("json_tree", line));
+    let id = ui.scope_id().with(("json_tree", line));
     let response = ui.interact(rect, id, egui::Sense::click());
     let node_at = |pos: Option<egui::Pos2>| match pos.and_then(|p| block.row_at(rect.top(), p.y)) {
         Some(Row::Node { id, .. }) => Some(id),

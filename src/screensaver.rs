@@ -78,7 +78,7 @@ impl MatrixScreensaver {
 
         let painter = ctx.layer_painter(egui::LayerId::new(
             egui::Order::Foreground,
-            egui::Id::new("matrix_screensaver"),
+            egui::Id::unique("matrix_screensaver"),
         ));
 
         // Draw deep pure black semi-transparent backdrop to clear prior frame trails

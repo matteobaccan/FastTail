@@ -3429,7 +3429,7 @@ fn test_dock_state_floating_window_position_roundtrip() {
     impl egui_dock::TabViewer for DummyViewer {
         type Tab = FastTailTab;
         fn id(&mut self, tab: &mut Self::Tab) -> egui::Id {
-            egui::Id::new(&*tab)
+            egui::Id::unique(&*tab)
         }
         fn title(&mut self, _tab: &mut Self::Tab) -> egui::WidgetText {
             "title".into()
@@ -3446,7 +3446,7 @@ fn test_dock_state_floating_window_position_roundtrip() {
     });
     output.textures_delta.clear();
 
-    let id = egui::Id::new("window SurfaceIndex(1)");
+    let id = egui::Id::unique("window SurfaceIndex(1)");
     let rect = ctx.memory(|mem| mem.area_rect(id));
     println!("Restored floating window rect in egui memory: {:?}", rect);
     assert!(rect.is_some());

@@ -184,7 +184,7 @@ impl PluginsView {
             .monospace()
             .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_plugin_params"))
+        .id(egui::Id::unique("fasttail_plugin_params"))
         .open(&mut open)
         .collapsible(false)
         .resizable(false)
@@ -274,7 +274,7 @@ impl PluginsView {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_plugins"))
+        .id(egui::Id::unique("fasttail_plugins"))
         .open(&mut open)
         .resizable(true)
         .default_width(560.0)

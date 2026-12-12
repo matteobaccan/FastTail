@@ -101,7 +101,7 @@ impl FolderPrompt {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_folder_prompt"))
+        .id(egui::Id::unique("fasttail_folder_prompt"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)
@@ -123,7 +123,7 @@ impl FolderPrompt {
                         let resp = ui.add(
                             egui::TextEdit::singleline(&mut self.folder)
                                 .desired_width(340.0)
-                                .id(egui::Id::new("fasttail_folder_prompt_dir")),
+                                .id(egui::Id::unique("fasttail_folder_prompt_dir")),
                         );
                         // Take the keyboard focus when the dialog opens, not later.
                         if !resp.has_focus() && ui.ctx().memory(|m| m.focused().is_none()) {

@@ -264,7 +264,7 @@ impl ArchivePicker {
             ))
             .strong(),
         )
-        .id(egui::Id::new("fasttail_zip_picker"))
+        .id(egui::Id::unique("fasttail_zip_picker"))
         .collapsible(false)
         .resizable(true)
         .default_width(520.0)

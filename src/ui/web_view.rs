@@ -30,7 +30,7 @@ impl WebView {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_web_view"))
+        .id(egui::Id::unique("fasttail_web_view"))
         .open(&mut open)
         .resizable(false)
         .default_width(480.0)

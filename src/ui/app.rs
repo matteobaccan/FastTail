@@ -351,7 +351,7 @@ fn paint_lock_backdrop(ctx: &egui::Context, theme: CyberTheme) {
     let rect = ctx.content_rect();
     let painter = ctx.layer_painter(egui::LayerId::new(
         egui::Order::Middle,
-        egui::Id::new("fasttail_lock_backdrop"),
+        egui::Id::unique("fasttail_lock_backdrop"),
     ));
     painter.rect_filled(rect, 0.0, theme.bg_color());
 
@@ -928,7 +928,7 @@ impl FastTailApp {
         let open_ids: Vec<(&str, egui::Id)> = open
             .iter()
             .filter(|(_, is_open)| *is_open)
-            .map(|(name, _)| (*name, egui::Id::new(*name)))
+            .map(|(name, _)| (*name, egui::Id::unique(*name)))
             .collect();
         if open_ids.is_empty() {
             return;
@@ -1707,7 +1707,7 @@ impl FastTailApp {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_interface_switch"))
+        .id(egui::Id::unique("fasttail_interface_switch"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)
@@ -2163,7 +2163,7 @@ impl FastTailApp {
         // width the longest translation wraps out of.
         let width = lock_prompt_width(ctx, lang);
 
-        egui::Modal::new(egui::Id::new("fasttail_lock_modal"))
+        egui::Modal::new(egui::Id::unique("fasttail_lock_modal"))
             // The backdrop is painted by `paint_lock_backdrop` in a lower layer, so the
             // modal's own one must not dim it a second time.
             .backdrop_color(egui::Color32::TRANSPARENT)
@@ -2224,7 +2224,7 @@ impl FastTailApp {
                         egui::TextEdit::singleline(&mut self.lock_entry)
                             .password(true)
                             .desired_width(180.0)
-                            .horizontal_align(egui::Align::Center)
+                            .align(egui::Align2::CENTER_CENTER)
                             .font(egui::TextStyle::Monospace),
                     );
                     if !entry.has_focus() && ui.ctx().memory(|m| m.focused().is_none()) {
@@ -2743,7 +2743,7 @@ impl FastTailApp {
         });
         ui.horizontal(|ui| {
             ui.label(RichText::new(format!("{}:", t(lang, "src_roots"))).monospace());
-            let id = egui::Id::new("src_roots_text");
+            let id = egui::Id::unique("src_roots_text");
             let mut text = ui.data_mut(|d| {
                 d.get_temp::<String>(id)
                     .unwrap_or_else(|| crate::source_links::roots_text(&self.config.source_roots))
@@ -5137,7 +5137,7 @@ impl FastTailApp {
         // Record positions and sizes of floating dock windows from egui memory
         for (surf_index, surface) in self.dock_state.iter_surfaces_indexed() {
             if let egui_dock::Surface::Window(..) = surface {
-                let id = egui::Id::new(format!("window {surf_index:?}"));
+                let id = egui::Id::unique(format!("window {surf_index:?}"));
                 if let Some(rect) = ctx.memory(|mem| mem.area_rect(id)) {
                     if rect.is_positive()
                         && rect.min.x.is_finite()
@@ -5402,7 +5402,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.accent_color()),
             )
-            .id(egui::Id::new("fasttail_settings_popup"))
+            .id(egui::Id::unique("fasttail_settings_popup"))
             .open(&mut is_open)
             .resizable(true)
             .frame(
@@ -6219,7 +6219,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_filters_popup"))
+            .id(egui::Id::unique("fasttail_filters_popup"))
             .open(&mut is_open)
             .resizable(true)
             .frame(
@@ -6292,7 +6292,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.accent_color()),
             )
-            .id(egui::Id::new("fasttail_about_popup"))
+            .id(egui::Id::unique("fasttail_about_popup"))
             .open(&mut is_open)
             // Resizable like the other dialogs: it was fixed-size, so the size stored for
             // it could never be restored and the window always reopened content-sized.
@@ -6456,7 +6456,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.accent_color()),
             )
-            .id(egui::Id::new("fasttail_help_popup"))
+            .id(egui::Id::unique("fasttail_help_popup"))
             .open(&mut is_open)
             .resizable(true)
             .frame(
@@ -6929,7 +6929,7 @@ impl FastTailApp {
             let mut pick = None;
             let mut clear = false;
             egui::Window::new(t(lang, "recent_files"))
-                .id(egui::Id::new("fasttail_recent_files"))
+                .id(egui::Id::unique("fasttail_recent_files"))
                 .open(&mut open)
                 .collapsible(false)
                 .resizable(false)
@@ -6977,7 +6977,7 @@ impl FastTailApp {
                         t(lang, "info_title"),
                         crate::find_all::stream_name(engine)
                     ))
-                    .id(egui::Id::new("fasttail_stream_info"))
+                    .id(egui::Id::unique("fasttail_stream_info"))
                     .open(&mut open)
                     .collapsible(false)
                     .resizable(false)
@@ -7075,7 +7075,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_session_confirm"))
+            .id(egui::Id::unique("fasttail_session_confirm"))
             .open(&mut is_open)
             .resizable(false)
             .collapsible(false)
@@ -7131,7 +7131,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_session_missing"))
+            .id(egui::Id::unique("fasttail_session_missing"))
             .open(&mut is_open)
             .resizable(false)
             .collapsible(false)
@@ -7181,7 +7181,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_open_notice"))
+            .id(egui::Id::unique("fasttail_open_notice"))
             .open(&mut is_open)
             .resizable(false)
             .collapsible(false)
@@ -7214,7 +7214,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_handoff_notice"))
+            .id(egui::Id::unique("fasttail_handoff_notice"))
             .open(&mut is_open)
             .resizable(false)
             .collapsible(false)
@@ -7250,7 +7250,7 @@ impl FastTailApp {
                     .monospace()
                     .color(theme.warn_color()),
             )
-            .id(egui::Id::new("fasttail_save_notice"))
+            .id(egui::Id::unique("fasttail_save_notice"))
             .open(&mut is_open)
             .resizable(false)
             .collapsible(false)
@@ -7382,7 +7382,7 @@ impl FastTailApp {
             // Draw 1px subtle cyber border frame & tactile corner grip
             let painter = ctx.layer_painter(egui::LayerId::new(
                 egui::Order::Foreground,
-                egui::Id::new("borderless_overlays"),
+                egui::Id::unique("borderless_overlays"),
             ));
             painter.rect_stroke(
                 screen,

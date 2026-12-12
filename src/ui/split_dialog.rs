@@ -145,7 +145,7 @@ impl SplitDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_split_dialog"))
+        .id(egui::Id::unique("fasttail_split_dialog"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)

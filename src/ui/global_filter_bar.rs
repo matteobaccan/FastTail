@@ -33,7 +33,7 @@ pub fn consume_shortcut(ctx: &egui::Context) -> bool {
 
 /// Id of the text box of term `index` on the include (`false`) or exclude (`true`) side.
 pub fn term_id(exclude: bool, index: usize) -> egui::Id {
-    egui::Id::new(("global_filter_term", exclude, index))
+    egui::Id::unique(("global_filter_term", exclude, index))
 }
 
 pub fn render(ui: &mut Ui, gf: &mut GlobalFilter, theme: &CyberTheme, lang: Language) -> BarOutput {
@@ -219,7 +219,7 @@ fn invalid_flags(ui: &Ui, gf: &GlobalFilter) -> (Vec<bool>, Vec<bool>) {
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     (&gf.include, &gf.exclude, gf.case_sensitive).hash(&mut hasher);
     let key = hasher.finish();
-    let id = egui::Id::new("global_filter_bar_invalid");
+    let id = egui::Id::unique("global_filter_bar_invalid");
     if let Some((cached, include, exclude)) =
         ui.data(|d| d.get_temp::<(u64, Vec<bool>, Vec<bool>)>(id))
     {
