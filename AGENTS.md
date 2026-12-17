@@ -118,7 +118,10 @@ Update this section in each release PR.
   fix of issue #161; 0.20.0 made the terminal interface complete.
 - Next: no feature work planned: user issues, PRs and the CI of `main`, checked weekly by the
   scheduled task on Wednesday morning (08:41 Europe/Rome), which also cuts the weekly patch
-  release when something that reaches users was merged (maintainer decision, 2026-11-21). Hand checks left to the maintainer: real `.dlt` traces and the kept-search lanes (0.34.0), the 0.31.0 to 0.33.0 features (merged views and the palette in a real terminal, kept
+  release when something that reaches users was merged (maintainer decision, 2026-11-21).
+  When the session's work branch holds an open PR (a draft waiting for a preview, for
+  example), the release PR goes on a separate branch `claude/release-x.y.z` (maintainer
+  decision, 2026-12-17). Hand checks left to the maintainer: real `.dlt` traces and the kept-search lanes (0.34.0), the 0.31.0 to 0.33.0 features (merged views and the palette in a real terminal, kept
   searches, `k8s://` with a real cluster, a real Notepad++ filter file, a remote Event Log in a
   domain, log2src on a real project), the 0.29.0
   and 0.30.0 terminal features in a real terminal (export, the formats dialog, compare, the
