@@ -8,14 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.4] - 2026-12-17
+
 ### Changed
 
-- **egui 0.38.** The window moves to egui / eframe 0.38, `egui_dock` 0.23 and
-  `egui_commonmark` 0.27, with the same look: the compact spacing is kept and the bundled
-  emoji fonts stay on. Symbols the bundled fonts lack (a few toolbar and menu icons that
+- **egui 0.38.** The window moves to egui / eframe 0.38.1, `egui_dock` 0.23 and
+  `egui_commonmark` 0.27, with the same look: the compact spacing is kept, the bundled
+  emoji fonts stay on and the new rubber-band scrolling past the ends of a view is off. Symbols the bundled fonts lack (a few toolbar and menu icons that
   showed as a box) now come from the system fonts.
 - **Shortcuts.** Pause, Menu, Fn, Eject, Help, Power, Sleep and Clear can be used in
   shortcuts; `Help` is its own key (it used to stand for `Insert`).
+- **Dependencies.** `sevenz-rust2` 0.28, `lzma-rust2` 0.26.1, `tar` 0.4.47, `ksni` 0.3.9,
+  `similar` 3.3.0.
 
 ## [0.34.3] - 2026-12-09
 
@@ -2596,6 +2600,7 @@ filters, highlight rules with sound alerts, search, HEX and Markdown views,
 encoding detection, localized UI and a CI pipeline that publishes Windows,
 Linux and macOS builds on every `v*` tag.
 
+[0.34.4]: https://github.com/matteobaccan/FastTail/compare/v0.34.3...v0.34.4
 [0.34.3]: https://github.com/matteobaccan/FastTail/compare/v0.34.2...v0.34.3
 [0.34.2]: https://github.com/matteobaccan/FastTail/compare/v0.34.1...v0.34.2
 [0.34.1]: https://github.com/matteobaccan/FastTail/compare/v0.34.0...v0.34.1
