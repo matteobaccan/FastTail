@@ -74,6 +74,19 @@ impl CyberTheme {
 
         visuals.widgets.open.expansion = 0.0;
 
+        // egui 0.38 changed some defaults this theme does not set; keep the egui 0.36 look:
+        // the button backgrounds of the dark themes, the open-widget corners and the
+        // inline code background (Markdown view).
+        if !is_light {
+            visuals.widgets.inactive.weak_bg_fill = Color32::from_gray(60);
+            visuals.widgets.hovered.weak_bg_fill = Color32::from_gray(70);
+            visuals.widgets.active.weak_bg_fill = Color32::from_gray(55);
+            visuals.code.bg_color = Color32::from_gray(64);
+        }
+        visuals.widgets.open.corner_radius = egui::CornerRadius::same(2);
+        visuals.code.corner_radius = egui::CornerRadius::ZERO;
+        visuals.code.margin = egui::Margin::ZERO;
+
         visuals.selection.bg_fill = accent.gamma_multiply(0.35);
         visuals.selection.stroke = Stroke::new(1.0_f32, accent);
 
@@ -88,10 +101,18 @@ impl CyberTheme {
             egui::Theme::Dark
         });
 
-        let style = Style {
+        let mut style = Style {
             visuals: visuals.clone(),
             ..Default::default()
         };
+        // egui 0.38 widened its default spacing; keep the compact layout FastTail was
+        // designed with (the egui 0.36 values), so bars fit on one row as before.
+        style.spacing.item_spacing = egui::vec2(8.0, 3.0);
+        style.spacing.button_padding = egui::vec2(4.0, 1.0);
+        style.spacing.interact_size = egui::vec2(40.0, 18.0);
+        // No rubber-band bounce past the first and last line (new in egui 0.38, on
+        // trackpads and touch screens): a log view stops at its ends, as before.
+        style.spacing.scroll.kinetic.rubber_band = false;
         ctx.set_style_of(egui::Theme::Dark, style.clone());
         ctx.set_style_of(egui::Theme::Light, style);
     }

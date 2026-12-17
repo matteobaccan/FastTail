@@ -484,14 +484,14 @@ fn overview_strip_marks_hits_beside_the_rows() {
     let mut h = Harness::new(&log, "timeout");
     h.frame(Vec::new());
     h.frame(Vec::new());
-    let id = egui::Id::new("overview_cache").with(&h.engine().path);
+    let id = egui::Id::unique("overview_cache").with(&h.engine().path);
     let cache: fasttail::ui::overview_strip::StripCache =
         h.ctx.data(|d| d.get_temp(id)).expect("the strip cache");
     let hits = cache.marks.pixels.iter().filter(|&&p| p != 0).count();
     assert!(hits > 10, "hits are marked: {hits}");
     let strip = h
         .ctx
-        .read_response(egui::Id::new("overview_strip").with(&h.engine().path))
+        .read_response(egui::Id::unique("overview_strip").with(&h.engine().path))
         .expect("the strip is drawn");
     assert_eq!(
         strip.rect.width(),

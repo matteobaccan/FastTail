@@ -54,7 +54,7 @@ impl RemoteDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_remote_dialog"))
+        .id(egui::Id::unique("fasttail_remote_dialog"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)

@@ -19,12 +19,12 @@ use egui_dock::{DockState, NodeIndex, NodePath, SurfaceIndex};
 
 /// Keyboard target of the grouped results list.
 pub fn results_list_id() -> egui::Id {
-    egui::Id::new("find_results_list")
+    egui::Id::unique("find_results_list")
 }
 
 /// The query box of the tab.
 pub fn query_input_id() -> egui::Id {
-    egui::Id::new("find_results_query")
+    egui::Id::unique("find_results_query")
 }
 
 /// `42s`, `3m`, `2h`: how old the snapshot is.

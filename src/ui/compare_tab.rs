@@ -169,7 +169,7 @@ impl CompareView {
 
 /// Where the app keeps the label of the marked side, for the row menu (egui temp data).
 pub fn mark_id() -> egui::Id {
-    egui::Id::new("fasttail_compare_mark")
+    egui::Id::unique("fasttail_compare_mark")
 }
 
 /// Brings the Compare tab to the front, adding it below the first leaf.

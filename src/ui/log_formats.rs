@@ -55,7 +55,7 @@ impl FormatsDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_log_formats"))
+        .id(egui::Id::unique("fasttail_log_formats"))
         .open(&mut is_open)
         .default_size([920.0, 620.0])
         .resizable(true)

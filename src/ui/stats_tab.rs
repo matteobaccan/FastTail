@@ -122,7 +122,7 @@ pub fn render(ui: &mut Ui, engine: Option<&mut TailEngine>, theme: &CyberTheme, 
 /// the progress and Copy as CSV.
 fn source_row(ui: &mut Ui, engine: &mut TailEngine, theme: &CyberTheme, lang: Language) {
     let keys: Vec<String> = engine.field_catalogue().keys().to_vec();
-    let id = ui.id().with(("stats_regex", engine.path.clone()));
+    let id = ui.scope_id().with(("stats_regex", engine.path.clone()));
     let mut regex_text: String = ui.data(|d| d.get_temp(id)).unwrap_or_else(|| {
         match engine.stats.as_ref().map(|s| &s.source) {
             Some(StatsSource::Capture(re)) => re.as_str().to_string(),

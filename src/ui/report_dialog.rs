@@ -282,7 +282,7 @@ impl ReportDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_bookmark_report"))
+        .id(egui::Id::unique("fasttail_bookmark_report"))
         .open(&mut open)
         .resizable(false)
         .collapsible(false)

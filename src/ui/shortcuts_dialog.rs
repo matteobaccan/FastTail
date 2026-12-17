@@ -113,7 +113,7 @@ impl ShortcutsDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_shortcuts"))
+        .id(egui::Id::unique("fasttail_shortcuts"))
         .open(&mut open)
         .resizable(true)
         .default_width(560.0)

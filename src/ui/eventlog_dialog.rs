@@ -91,7 +91,7 @@ impl EventLogDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_eventlog_dialog"))
+        .id(egui::Id::unique("fasttail_eventlog_dialog"))
         .open(&mut is_open)
         .resizable(true)
         .collapsible(false)

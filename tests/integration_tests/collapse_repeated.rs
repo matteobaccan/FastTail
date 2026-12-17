@@ -594,7 +594,7 @@ fn ctrl_shift_d_cycles_the_mode_which_the_workspace_restores() {
     frame(&mut app, &ctx, vec![]);
 
     // Ignored while a text field has the keyboard.
-    let search = egui::Id::new("log_search_input").with(&app.engines[0].path);
+    let search = egui::Id::unique("log_search_input").with(&app.engines[0].path);
     ctx.memory_mut(|m| m.request_focus(search));
     frame(&mut app, &ctx, vec![]);
     frame(&mut app, &ctx, vec![ctrl_shift_d()]);

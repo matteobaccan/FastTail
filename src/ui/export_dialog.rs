@@ -129,7 +129,7 @@ impl ExportDialog {
                 .monospace()
                 .color(theme.accent_color()),
         )
-        .id(egui::Id::new("fasttail_export_dialog"))
+        .id(egui::Id::unique("fasttail_export_dialog"))
         .open(&mut is_open)
         .resizable(false)
         .collapsible(false)

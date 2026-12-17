@@ -96,7 +96,7 @@ pub fn render(ui: &mut Ui, engine: Option<&mut TailEngine>, theme: &CyberTheme, 
     if engine.patterns.is_none() {
         engine.open_patterns();
     }
-    let id = egui::Id::new("fasttail_patterns").with(&engine.path);
+    let id = egui::Id::unique("fasttail_patterns").with(&engine.path);
     let mut state: TabState = ui.data(|d| d.get_temp(id)).unwrap_or_default();
     let narrow_id = id.with("narrow");
     let mut narrow: String = ui.data(|d| d.get_temp(narrow_id)).unwrap_or_default();

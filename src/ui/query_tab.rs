@@ -65,7 +65,7 @@ pub fn render(
         ui.label(RichText::new(t(lang, "stats_stream_closed")).color(theme.text_dim()));
         return out;
     };
-    let id = egui::Id::new("fasttail_query").with(&engine.path);
+    let id = egui::Id::unique("fasttail_query").with(&engine.path);
     let mut text: String = ui
         .data(|d| d.get_temp(id))
         .or_else(|| engine.query.as_ref().map(|q| q.text.clone()))
@@ -325,7 +325,7 @@ fn result(ui: &mut Ui, engine: &mut TailEngine, theme: &CyberTheme, lang: Langua
 }
 
 fn jump_id() -> egui::Id {
-    egui::Id::new("fasttail_query_jump")
+    egui::Id::unique("fasttail_query_jump")
 }
 
 /// Hands the double-clicked line to the stream (applied after the table is drawn).

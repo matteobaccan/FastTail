@@ -77,7 +77,7 @@ impl TimeRangeDraft {
 
 /// Id of the popup of a stream (and, with `"draft"`, of its draft in egui temp memory).
 pub fn popup_id(engine: &TailEngine) -> Id {
-    Id::new("time_range_popup").with(&engine.path)
+    Id::unique("time_range_popup").with(&engine.path)
 }
 
 /// Id of the control in the stream bar.
@@ -124,7 +124,8 @@ pub fn opening_month(text: &str, reference: i64, first: Option<i64>, now: i64) -
 
 /// Draws a widget inside a scope with a fixed id, so its rect can be read back (tests).
 fn tagged(ui: &mut Ui, id: Id, add: impl FnOnce(&mut Ui) -> Response) -> Response {
-    ui.scope_builder(egui::UiBuilder::new().id(id), add).inner
+    ui.scope_builder(egui::UiBuilder::new().scope_id(id), add)
+        .inner
 }
 
 /// The time range control of the stream bar, and its popup while open.

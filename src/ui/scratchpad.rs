@@ -38,7 +38,7 @@ pub fn open_tab(dock: &mut egui_dock::DockState<crate::ui::dock::FastTailTab>) {
 
 /// Id of the pad's editor.
 pub fn editor_id() -> egui::Id {
-    egui::Id::new("fasttail_scratchpad_editor")
+    egui::Id::unique("fasttail_scratchpad_editor")
 }
 
 /// The body of the Scratchpad tab.

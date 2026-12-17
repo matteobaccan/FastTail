@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **egui 0.38.** The window moves to egui / eframe 0.38, `egui_dock` 0.23 and
+  `egui_commonmark` 0.27, with the same look: the compact spacing is kept and the bundled
+  emoji fonts stay on. Symbols the bundled fonts lack (a few toolbar and menu icons that
+  showed as a box) now come from the system fonts.
+- **Shortcuts.** Pause, Menu, Fn, Eject, Help, Power, Sleep and Clear can be used in
+  shortcuts; `Help` is its own key (it used to stand for `Insert`).
+
 ## [0.34.3] - 2026-12-09
 
 ### Changed
