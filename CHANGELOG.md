@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.5] - 2026-12-23
+
+### Changed
+
+- **Dependencies.** `zip` 9.10.1, `notify` 9.0.1, `smallvec` 1.16.7, `lzma-rust2` 0.27,
+  `sevenz-rust2` 0.30.
+
 ## [0.34.4] - 2026-12-17
 
 ### Changed
@@ -2600,6 +2607,7 @@ filters, highlight rules with sound alerts, search, HEX and Markdown views,
 encoding detection, localized UI and a CI pipeline that publishes Windows,
 Linux and macOS builds on every `v*` tag.
 
+[0.34.5]: https://github.com/matteobaccan/FastTail/compare/v0.34.4...v0.34.5
 [0.34.4]: https://github.com/matteobaccan/FastTail/compare/v0.34.3...v0.34.4
 [0.34.3]: https://github.com/matteobaccan/FastTail/compare/v0.34.2...v0.34.3
 [0.34.2]: https://github.com/matteobaccan/FastTail/compare/v0.34.1...v0.34.2
