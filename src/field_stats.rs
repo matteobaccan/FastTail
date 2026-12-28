@@ -291,7 +291,7 @@ impl NumHist {
     }
 
     pub fn mean(&self) -> Option<f64> {
-        (self.count > 0).then(|| self.sum / self.count as f64)
+        (self.count > 0).then_some(self.sum / self.count as f64)
     }
 
     /// The value at quantile `q` (0..=1), within 1 % and inside `[min, max]`.
