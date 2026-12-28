@@ -3208,7 +3208,7 @@ impl TailEngine {
         if timed < TIMESTAMP_RATE_SAMPLE.min(self.line_offsets.len().max(1)) {
             return None;
         }
-        (timed > 0).then(|| self.timestamps_parsed as f32 / timed as f32)
+        (timed > 0).then_some(self.timestamps_parsed as f32 / timed as f32)
     }
 
     /// Share of timed lines a window can place in time: those with a timestamp of their
