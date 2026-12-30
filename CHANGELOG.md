@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.34.6] - 2026-12-30
+
+### Changed
+
+- **Dependencies.** `flate2` 1.2.0, `zbus` 5.19.2.
+
 ## [0.34.5] - 2026-12-23
 
 ### Changed
@@ -2607,6 +2613,7 @@ filters, highlight rules with sound alerts, search, HEX and Markdown views,
 encoding detection, localized UI and a CI pipeline that publishes Windows,
 Linux and macOS builds on every `v*` tag.
 
+[0.34.6]: https://github.com/matteobaccan/FastTail/compare/v0.34.5...v0.34.6
 [0.34.5]: https://github.com/matteobaccan/FastTail/compare/v0.34.4...v0.34.5
 [0.34.4]: https://github.com/matteobaccan/FastTail/compare/v0.34.3...v0.34.4
 [0.34.3]: https://github.com/matteobaccan/FastTail/compare/v0.34.2...v0.34.3
